@@ -911,7 +911,7 @@ details.job img.st{vertical-align:middle}
     </div>
 
     <div class="win" data-c="4" id="oss">
-      <h2>&#128187; Open Source <span class="n">36 merged &middot; 21 projects</span></h2>
+      <h2>&#128187; Open Source <span class="n">39 merged &middot; 22 projects</span></h2>
       <div class="body">
         <p style="margin:0 0 7px;font:bold 13px/1.5 var(--comic);color:#7a1206">&#11088; Prajjwal's Top 8 Repos &#11088;</p>
         <div class="friends">
@@ -1111,9 +1111,21 @@ details.job img.st{vertical-align:middle}
           <img class="lg" src="https://github.com/x402-foundation.png?size=80" alt="" width="26" height="26" loading="lazy">
           <span class="nm">x402</span>
           <img class="st" src="https://img.shields.io/github/stars/x402-foundation/x402?style=flat-square&amp;label=%E2%98%85&amp;labelColor=2a2f28&amp;color=0c875a&amp;cacheSeconds=21600" alt="GitHub stars" height="17" loading="lazy">
-          <span class="np">1 merged</span>
+          <span class="np">2 merged</span>
         </summary>
         <p><span class="tt">settlement-failure receipt fix</span>Merged contribution to <strong>x402</strong>, the open payments protocol built on the HTTP <code>402 Payment Required</code> status code: the Python MCP payment wrappers match an incoming payment against the server&#39;s <code>accepts</code> list with <code>find_matching_requirements()</code> and verify and settle against the matched requirement, but the sync and async helpers that build the settlement-failure receipt, <code>_create_settlement_failed_result_sync</code> and <code>_create_settlement_failed_result_async</code>, still wrote <code>config.accepts[0].network</code> whenever there was no facilitator <code>SettleResponse</code> to report: a settlement exception or a metering failure. So a payment that matched the second entry on <code>eip155:1</code> and then failed settlement came back in <code>x402/payment-response</code> as a failure on <code>eip155:84532</code>, and a client reading the receipt saw the wrong chain. Both helpers now take a keyword-only <code>network</code> argument and every call site without a settle response passes <code>payment_requirements.network</code>, which is what the FastMCP wrapper already did. The first-entry fallback stays for callers that pass nothing, and sync and async regression tests fail settlement on a non-first entry and assert the receipt names its network. <a href="https://github.com/x402-foundation/x402/pull/4261">x402-foundation/x402 #4261</a></p>
+        <p><span class="tt">SECURITY.md Slack link</span>Merged contribution to <strong>x402</strong>: the security policy's Slack link now points at the slack.x402.org redirect instead of an invite that had expired. <a href="https://github.com/x402-foundation/x402/pull/4389">x402-foundation/x402 #4389</a></p>
+      </details>
+      <details class="job">
+        <summary>
+          <img class="lg" src="https://github.com/foundry-rs.png?size=80" alt="" width="26" height="26" loading="lazy">
+          <span class="nm">Foundry</span>
+          <img class="st" src="https://img.shields.io/github/stars/foundry-rs/foundry?style=flat-square&amp;label=%E2%98%85&amp;labelColor=2a2f28&amp;color=0c875a&amp;cacheSeconds=21600" alt="GitHub stars" height="17" loading="lazy">
+          <span class="np">2 merged</span>
+        </summary>
+        <p><span class="tt">lint path warning &amp; Monad receipt test</span>Two merged contributions to <strong>Foundry</strong>, the Rust toolkit for Ethereum development (forge, cast, anvil). <code>forge lint</code> silently ran almost no lints when a test or script file was named on the command line, so it exited 0 with no output; it now warns about that path. And an anvil regression test asserts that Monad transfer receipts report the gas actually charged. <a href="https://github.com/foundry-rs/foundry/pull/18538">foundry-rs/foundry #18538</a> &middot; <a href="https://github.com/foundry-rs/foundry/pull/18608">#18608</a></p>
+        
+        
       </details>
     </div>
 
@@ -1599,6 +1611,7 @@ details.job img.st{vertical-align:middle}
     {label:"Mooncake PR",hint:"merged · kvcache-ai/Mooncake #4402",url:"https://github.com/kvcache-ai/Mooncake/pull/4402"},
     {label:"vLLM PR",hint:"merged · vllm-project/vllm #49539",url:"https://github.com/vllm-project/vllm/pull/49539"},
     {label:"x402 PR",hint:"merged · x402-foundation/x402 #4261",url:"https://github.com/x402-foundation/x402/pull/4261"},
+    {label:"Foundry PR",hint:"merged · foundry-rs/foundry #18608",url:"https://github.com/foundry-rs/foundry/pull/18608"},
     {label:"StragglerPolicy paper",hint:"research · Zenodo DOI",url:"https://doi.org/10.5281/zenodo.20574905"},
     {label:"kv-exec-bench paper",hint:"executable correctness under KV compression · Zenodo",url:"https://doi.org/10.5281/zenodo.20805562"},
     {label:"kv-exec-bench",hint:"open benchmark · pjdurden/kv-exec-bench",url:"https://github.com/pjdurden/kv-exec-bench"},
