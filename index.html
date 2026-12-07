@@ -622,7 +622,7 @@ html.lenis{scroll-behavior:auto}
 
   <!-- ─── numbers ─── -->
   <section class="stats" aria-label="By the numbers">
-    <div class="stat"><span class="v num" style="--n:25"></span><span class="k">OSS projects</span><span class="s">contributed 45+ PRs</span></div>
+    <div class="stat"><span class="v num" style="--n:25"></span><span class="k">OSS projects</span><span class="s">contributed 46+ PRs</span></div>
     <div class="stat"><span class="v num" style="--n:3"></span><span class="k">Preprints</span></div>
     <div class="stat"><span class="v"><span class="num" style="--n:20"></span><em>M+</em></span><span class="k">Instagram views</span></div>
     <div class="stat"><span class="v"><span class="num" style="--n:22"></span><em>K+</em></span><span class="k">Instagram followers</span></div>
@@ -746,7 +746,7 @@ html.lenis{scroll-behavior:auto}
     <div class="sec-head">
       <span class="sec-num">04</span>
       <h2>Open&nbsp;Source</h2>
-      <span class="sec-meta">45 merged &middot; 25 projects</span>
+      <span class="sec-meta">46 merged &middot; 25 projects</span>
     </div>
     <div class="sec-body">
       <div class="rule"></div>
@@ -989,9 +989,10 @@ html.lenis{scroll-behavior:auto}
           <img class="lg" src="https://github.com/ZeusLN.png?size=80" alt="" width="26" height="26" loading="lazy">
           <span class="nm">ZEUS</span>
           <img class="st" src="https://img.shields.io/github/stars/ZeusLN/zeus?style=flat-square&amp;label=%E2%98%85&amp;labelColor=2a2f28&amp;color=0c875a&amp;cacheSeconds=21600" alt="GitHub stars" height="17" loading="lazy">
-          <span class="np">2 merged</span>
+          <span class="np">3 merged</span>
         </summary>
         <p><span class="tt">LSPS order &amp; NWC notification fixes</span>Merged contributions to <strong>ZEUS</strong> (ZeusLN/zeus), the mobile Bitcoin and Lightning wallet: the LSPS1 and LSPS7 order screens copied the store's <code>get_order</code> reply only once, from an untracked 3&nbsp;s timer that outlived the screen, so a later reply was never shown; a MobX reaction filtered by <code>order_id</code> now applies each reply when it arrives and is disposed on unmount (<a href="https://github.com/ZeusLN/zeus/pull/5911">#5911</a>); and the Nostr Wallet Connect invoice notification no longer shows raw LNURL metadata or zap-request JSON when a <code>make_invoice</code> request carries a <code>description_hash</code> (<a href="https://github.com/ZeusLN/zeus/pull/5971">#5971</a>).</p>
+        <p><span class="tt">empty POS custom tip fix</span>Merged contribution to <strong>ZEUS</strong>: with a POS custom tip set to an amount and the field left empty, the default 21% tip was computed in sats and then converted as if it had been typed in the selected units, so in fiat 2,100 sats were read as $2,100 and in BTC as 2,100 BTC, on the totals and the printed receipt alike. The default now comes straight from a new <code>calculateCustomTipSats()</code> helper in <code>utils/PosUtils.ts</code>, which converts only typed amounts, and the placeholder shows the default in the selected units. <a href="https://github.com/ZeusLN/zeus/pull/5878">ZeusLN/zeus #5878</a></p>
       </details>
     </div>
 
