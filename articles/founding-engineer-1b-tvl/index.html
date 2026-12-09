@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>What I Learned Taking a Liquid-Staking Protocol Past $500M+ TVL as a Founding Engineer — Prajjwal Chittori</title>
+<title>What I Learned Taking a Liquid-Staking Protocol Past $500M+ TVL as a Founding Engineer | Prajjwal Chittori</title>
 <meta name="description" content="I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &quot;founding engineer&quot; g" />
 <meta name="author" content="Prajjwal Chittori" />
 <link rel="canonical" href="https://prajj.com/articles/founding-engineer-1b-tvl/" />
@@ -37,7 +37,7 @@
 
   <div class="ie-title">
     <span class="ico" aria-hidden="true"></span>
-    <span class="t">What I Learned Taking a Liquid-Staking Protocol Past $500M+... &mdash; Microsoft Internet Explorer</span>
+    <span class="t">What I Learned Taking a Liquid-Staking Protocol Past $500M+... - Microsoft Internet Explorer</span>
     <span class="wb" aria-hidden="true"><b>_</b><b>&#9633;</b><b>&times;</b></span>
   </div>
 
@@ -97,25 +97,25 @@
   <article>
     <h1>What I Learned Taking a Liquid-Staking Protocol Past $500M+ TVL as a Founding Engineer</h1>
     <p class="meta">Prajjwal Chittori · July 2022</p>
-    <p>I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &ldquo;founding engineer&rdquo; got attached to me on a ~7-person team building multi-chain liquid staking. Nobody hands you that title. It&rsquo;s just what&rsquo;s left over when there are seven of you and half a billion dollars. Here&rsquo;s the part that generalizes.</p>
+    <p>I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &ldquo;founding engineer&rdquo; got attached to me on a ~7-person team building multi-chain liquid staking. Nobody hands you that title. It&rsquo;s just what&rsquo;s left over when there are seven of you and half a billion dollars.</p>
 <h2>&ldquo;Founding engineer&rdquo; means you own the seams</h2>
 <p>On a small team nobody&rsquo;s job is the boring glue. The validator doesn&rsquo;t talk to the dashboard. The on-chain state doesn&rsquo;t match the off-chain cache. A new chain integration breaks an assumption three modules deep, and all of it is yours.</p>
 <p>The most valuable thing I did wasn&rsquo;t one clever contract. It was owning the reconciliation between systems that were each individually correct and collectively drifting. If you want to grow fast early, volunteer for the seams. That&rsquo;s where you learn how a system actually holds together, as opposed to how the design doc says it does.</p>
 <h2>Money bugs are not normal bugs</h2>
 <p>A web app that drops a request shows a spinner. A staking contract that mishandles a rounding boundary silently misallocates real value, and you hear about it from users, not tests. Crossing half a billion changed how I write code permanently.</p>
 <ul>
-<li><strong>Invariants over assertions.</strong> Think in properties that must hold across every state transition — total staked = sum of positions, always — not &ldquo;does this function return the right number.&rdquo;</li>
+<li><strong>Invariants over assertions.</strong> Think in properties that must hold across every state transition (total staked = sum of positions, always), not &ldquo;does this function return the right number.&rdquo;</li>
 <li><strong>Reconciliation is a feature, not a chore.</strong> Build the job that re-derives state from first principles and screams when it disagrees with what you stored. It catches things your unit tests never imagined.</li>
 <li><strong>Blast radius sets the review bar.</strong> Code whose worst case is &ldquo;a chart looks wrong&rdquo; and code whose worst case is &ldquo;funds are gone&rdquo; should not get the same scrutiny, even in the same PR.</li>
 </ul>
 <h2>On-chain, your data model is your cost model</h2>
-<p>A lot of my time went into gas-fee analysis — benchmarking storage patterns and swap costs on Terra/CosmWasm so execution stayed economical at scale. The lesson that stuck: how you lay out storage is a user-facing decision, because someone pays for every byte and every read. Engineers from web2 underrate this for months. Profile gas the way you&rsquo;d profile a hot loop.</p>
+<p>A lot of my time went into gas-fee analysis: benchmarking storage patterns and swap costs on Terra/CosmWasm so execution stayed economical at scale. The lesson that stuck: how you lay out storage is a user-facing decision, because someone pays for every byte and every read. Engineers from web2 underrate this for months. Profile gas the way you&rsquo;d profile a hot loop.</p>
 <h2>Multi-chain forces honesty about your abstractions</h2>
 <p>Supporting liquidity pools across chains meant constantly catching which of my &ldquo;general&rdquo; abstractions were just the first chain&rsquo;s quirks wearing a trenchcoat. Every new integration is a test of whether your core logic is actually chain-agnostic or secretly coupled and lying about it.</p>
 <h2>The analytics taught me more than the contracts</h2>
 <p>I built a system monitoring 1M+ nodes (React, MongoDB, Ethereum APIs) with APR dashboards. Watching real validator behavior at that scale is the fastest way to learn what your protocol actually incentivizes versus what you intended. The on-chain logic writes the rules. The analytics tell you the game people are really playing, which is never the one you wrote. Instrument the behavior before you tune the mechanism.</p>
 <h2>Why this still shapes how I work</h2>
-<p>Today I work where crypto meets traditional payments — systems where on-chain state has to reconcile with real money movement to the cent. Same seam I learned to love at Stader, just with a card network on the other side.</p>
+<p>Today I work where crypto meets traditional payments, on systems where on-chain state has to reconcile with real money movement to the cent. Same seam I learned to love at Stader, just with a card network on the other side.</p>
 <p>The expensive lesson wasn&rsquo;t a technique. It was a posture: assume your two sources of truth will diverge, and make the divergence loud. They always diverge. The only choice you get is whether you find out from a monitor or from a user.</p>
 <hr />
 <p><em>I&rsquo;m Prajjwal Chittori, a backend engineer working across crypto infrastructure and payments. More at <a href="https://prajjwalchittori.com">prajjwalchittori.com</a> · <a href="https://github.com/pjdurden">GitHub</a> · <a href="https://www.linkedin.com/in/prajjwal-chittori">LinkedIn</a>.</em></p>
@@ -127,7 +127,7 @@
   </nav>
   <!-- SERIESNAV:END -->
   <footer>
-    <p>Written by <strong>Prajjwal Chittori</strong> — backend engineer (crypto &times; payments), founder, creator.</p>
+    <p>Written by <strong>Prajjwal Chittori</strong>, backend engineer (crypto &times; payments), founder, creator.</p>
     <p class="links">
       <a href="https://prajj.com/">Website</a> ·
       <a href="https://www.linkedin.com/in/prajjwal-chittori">LinkedIn</a> ·
@@ -157,7 +157,7 @@
       <button type="button" data-skin="matrix">MATRiX</button>
     </div>
     <span class="fine">Best viewed in Netscape Navigator 4.7 or Internet Explorer 6 at 1024&times;768.<br>
-    &copy; 1999&ndash;2026 Prajjwal Chittori. All rights reserved, obviously.</span>
+    &copy; 1999-2026 Prajjwal Chittori. All rights reserved, obviously.</span>
   </div>
 
   </div><!-- /viewpad -->
