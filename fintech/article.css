@@ -19,12 +19,27 @@
   --mute:#6f6b63;
   --rule:#dcd8d0;
   --accent:#c8102e;
+  color-scheme:light;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --pad:clamp(20px,5vw,64px);
   --maxw:1180px;
   --measure:68ch;
+}
+
+@media screen and (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --paper:#131210;
+    --paper2:#1f1d1a;
+    --ink:#f3f0ea;
+    --body:#d6d1c7;
+    --mute:#a8a298;
+    --rule:#38352f;
+    --accent:#ff6b7a;
+  }
+  body::after{display:none}   /* the grain multiplies, so it only works on paper */
 }
 
 *{box-sizing:border-box}
@@ -48,6 +63,16 @@ img{max-width:100%;height:auto}
   all:unset;display:block;background:none;border:0;box-shadow:none;
   margin:0;padding:0;overflow:visible;
 }
+
+/* ── keyboard ─────────────────────────────────────────────────────── */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[tabindex="-1"]:focus-visible{outline:none}   /* jump targets, focused by script */
+.skip{
+  position:fixed;top:8px;left:8px;z-index:110;padding:12px 16px;
+  background:var(--ink);color:var(--paper);font:600 14px/1 var(--sans);
+  border-radius:4px;translate:0 -200%;
+}
+.skip:focus{translate:0 0}
 
 /* ── reading progress ─────────────────────────────────────────────── */
 body::before{
@@ -112,7 +137,7 @@ body::before{
 }
 .crumbs a{color:var(--mute);border-bottom:1px solid transparent}
 .crumbs a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.crumbs .sep{margin:0 8px;color:var(--rule)}
+.crumbs .sep{margin:0 8px;color:var(--mute)}
 .crumbs .here{color:var(--ink)}
 
 .back{
@@ -129,7 +154,7 @@ h1,.wrap > h1{
   font-size:clamp(34px,5.4vw,58px);line-height:1.04;letter-spacing:-.03em;
   color:var(--ink);text-shadow:none;background:none;text-align:left;
 }
-.meta,.wrap > .meta{
+.meta,.wrap > .meta,article p.meta{
   margin:0 0 clamp(30px,5vw,48px);
   font:500 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;
   color:var(--mute);background:none;border:0;padding:0;text-align:left;
@@ -144,7 +169,7 @@ article{
   color:var(--body);
 }
 article p{margin:0 0 1.25em}
-article p:first-of-type{
+article .meta + p{
   font-size:1.1em;line-height:1.62;color:var(--ink);
 }
 article em{font-style:italic}

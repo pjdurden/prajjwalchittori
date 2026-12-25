@@ -41,8 +41,15 @@
         var target = document.querySelector(id);
         if(!target) return;
         e.preventDefault();
-        lenis.scrollTo(target, {offset:-84});
+        /* Measured from the real scroll position. Given an element, Lenis
+           adds its own idea of the position, which can be hundreds of pixels
+           out once the page has already scrolled. */
+        var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 84;
+        lenis.scrollTo(target.getBoundingClientRect().top + window.scrollY - pad);
         history.pushState(null, "", id);
+        /* keep keyboard focus moving with the page, as a native jump would */
+        if(!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({preventScroll:true});
       });
     });
   }

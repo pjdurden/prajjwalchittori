@@ -4,21 +4,25 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>What I Learned Taking a Liquid-Staking Protocol Past $500M+ TVL as a Founding Engineer | Prajjwal Chittori</title>
-<meta name="description" content="I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &quot;founding engineer&quot; g" />
+<meta name="description" content="I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &quot;founding engineer&quot;…" />
 <meta name="author" content="Prajjwal Chittori" />
 <link rel="canonical" href="https://prajj.com/articles/founding-engineer-1b-tvl/" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="What I Learned Taking a Liquid-Staking Protocol Past $500M+ TVL as a Founding Engineer" />
-<meta property="og:description" content="I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &quot;founding engineer&quot; g" />
+<meta property="og:description" content="I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &quot;founding engineer&quot;…" />
 <meta property="og:url" content="https://prajj.com/articles/founding-engineer-1b-tvl/" />
 <meta property="article:published_time" content="2022-07-15" />
+<meta property="og:image" content="https://prajj.com/assets/og-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Prajjwal Chittori: Senior Backend Engineer, crypto × AI infra" />
 <meta name="twitter:card" content="summary" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "What I Learned Taking a Liquid-Staking Protocol Past $500M+ TVL as a Founding Engineer",
-  "description": "I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title &quot;founding engineer&quot; g",
+  "description": "I joined Stader Labs as an intern in my final year at DTU. Somewhere between my first CosmWasm contract and the dashboards ticking past half a billion in staked assets, the title \"founding engineer\"…",
   "datePublished": "2022-07-15",
   "dateModified": "2022-07-15",
   "keywords": "crypto,defi,rust,smart-contracts,engineering",
@@ -28,9 +32,11 @@
 }
 </script>
 <script>(function(){try{var t=localStorage.getItem("pc-skin");if(t==="myspace"||t==="win98"||t==="matrix")document.documentElement.setAttribute("data-skin",t);}catch(e){}})();</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="../article.css" />
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="trail" aria-hidden="true"></div>
 
 <div class="ie">
@@ -75,7 +81,7 @@
     <p class="sub">BACKEND ENGiNEER &nbsp;::&nbsp; CRYPTO x PAYMENTS &nbsp;::&nbsp; CREATOR</p>
   </div>
   <div class="rainbow"></div>
-  <div class="navbar">
+  <nav class="navbar" aria-label="Site">
     <a href="https://prajj.com/">Home</a>
     <a href="https://prajj.com/#experience">Experience</a>
     <a href="https://prajj.com/#research">Research</a>
@@ -87,9 +93,9 @@
     <a href="https://prajj.com/fintech/">Fintech 50</a>
     <span class="spacer"></span>
     <a href="mailto:prajjwalchittoriwork@gmail.com">Mail Me</a>
-  </div>
+  </nav>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
     <div class="pagehead">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://prajj.com/">Home</a><span class="sep">&rsaquo;</span><a href="https://prajj.com/articles/">Writing</a><span class="sep">&rsaquo;</span><span class="here">Engineering & Building</span></nav>
     <button class="themebtn" id="themebtn" aria-label="Toggle theme" title="Toggle theme">&#9680;</button>
@@ -118,7 +124,7 @@
 <p>Today I work where crypto meets traditional payments, on systems where on-chain state has to reconcile with real money movement to the cent. Same seam I learned to love at Stader, just with a card network on the other side.</p>
 <p>The expensive lesson wasn&rsquo;t a technique. It was a posture: assume your two sources of truth will diverge, and make the divergence loud. They always diverge. The only choice you get is whether you find out from a monitor or from a user.</p>
 <hr />
-<p><em>I&rsquo;m Prajjwal Chittori, a backend engineer working across crypto infrastructure and payments. More at <a href="https://prajjwalchittori.com">prajjwalchittori.com</a> · <a href="https://github.com/pjdurden">GitHub</a> · <a href="https://www.linkedin.com/in/prajjwal-chittori">LinkedIn</a>.</em></p>
+<p><em>I&rsquo;m Prajjwal Chittori, a backend engineer working across crypto infrastructure and payments. More at <a href="https://prajj.com/">prajj.com</a> · <a href="https://github.com/pjdurden">GitHub</a> · <a href="https://www.linkedin.com/in/prajjwal-chittori">LinkedIn</a>.</em></p>
   </article>
     <!-- SERIESNAV:START -->
   <nav class="seriesnav" aria-label="More in this series">

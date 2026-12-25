@@ -17,7 +17,7 @@ vendor/lenis.min.js inertial scrolling, self-hosted
 ## Motion
 
 Scroll-linked motion is native CSS, running on the compositor:
-`animation-timeline: view()` for reveals, wipes and counters,
+`animation-timeline: view()` for reveals and wipes,
 `animation-timeline: scroll()` for the progress bars,
 `@view-transition` for cross-document navigation, and a registered
 `@property` `<integer>` for the counters, which fall back to their static
@@ -29,6 +29,13 @@ fine pointer. Firefox has no scroll-driven animations yet and degrades to
 static content rather than to blank space.
 
 `retro.html` deliberately loads none of this.
+
+## Colour
+
+Light and dark follow the visitor's system setting. Both palettes are the
+custom properties at the top of `index.html` and `article.css`; new rules
+should use those rather than literal colours. `articles/article.css` and
+`fintech/article.css` are copies and must stay identical.
 
 ## Running it
 
