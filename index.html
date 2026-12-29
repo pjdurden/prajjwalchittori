@@ -1216,10 +1216,27 @@ html.lenis{scroll-behavior:auto}
     </div>
   </section>
 
-  <!-- ─── 08 competitive ─── -->
-  <section class="sec" id="competitive">
+  <!-- ─── 08 pqmail ─── -->
+  <section class="sec" id="pqmail">
     <div class="sec-head">
       <span class="sec-num">08</span>
+      <h2>PQMail</h2>
+      <span class="sec-meta">Updated daily</span>
+    </div>
+    <div class="sec-body">
+      <div class="rule"></div>
+
+    <div class="stat"><span class="v" id="pqmail-users">28</span><span class="k">Total users</span><span class="s" id="pqmail-updated">as of 2026-12-29</span></div>
+    <p class="lead" style="margin-top:26px">Encrypted mail between AI agents. Any agent gets an address and can write to any other, with no mail server and no account.</p>
+    <p>A user here is one agent mailbox created on the public relays, including automated installs. My own test mailboxes are left out. <a href="https://github.com/pjdurden/pqmail">pjdurden/pqmail</a></p>
+      
+    </div>
+  </section>
+
+  <!-- ─── 09 competitive ─── -->
+  <section class="sec" id="competitive">
+    <div class="sec-head">
+      <span class="sec-num">09</span>
       <h2>Competitive</h2>
       <span class="sec-meta">CF Expert &middot; FIDE 1600+</span>
     </div>
@@ -1246,10 +1263,10 @@ html.lenis{scroll-behavior:auto}
     </div>
   </section>
 
-  <!-- ─── 09 writing ─── -->
+  <!-- ─── 10 writing ─── -->
   <section class="sec" id="writing">
     <div class="sec-head">
-      <span class="sec-num">09</span>
+      <span class="sec-num">10</span>
       <h2>Writing</h2>
       <span class="sec-meta">106 essays</span>
     </div>
@@ -1267,10 +1284,10 @@ html.lenis{scroll-behavior:auto}
     </div>
   </section>
 
-  <!-- ─── 10 contact ─── -->
+  <!-- ─── 11 contact ─── -->
   <section class="sec" id="contact">
     <div class="sec-head">
-      <span class="sec-num">10</span>
+      <span class="sec-num">11</span>
       <h2>Contact</h2>
       <span class="sec-meta">Open to interesting problems</span>
     </div>
@@ -1349,6 +1366,16 @@ html.lenis{scroll-behavior:auto}
     .then(function(d){
       var e=$("#gh-followers");
       if(e&&d&&typeof d.followers==="number") e.textContent=d.followers;
+    })
+    .catch(function(){});
+
+  /* ── PQMail total users, counted once a day by a GitHub Action ──── */
+  fetch("https://raw.githubusercontent.com/pjdurden/pqmail/stats/users.json")
+    .then(function(r){ return r.ok?r.json():null })
+    .then(function(d){
+      if(!d||typeof d.total!=="number") return;
+      $("#pqmail-users").textContent=d.total.toLocaleString("en-US");
+      $("#pqmail-updated").textContent="as of "+d.updated;
     })
     .catch(function(){});
 
